@@ -1,0 +1,293 @@
+:root {
+  --map-bg: #ece8df;
+  --lot-active: #6f765f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background: var(--map-bg);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.subdivision-section {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--map-bg);
+}
+
+.map-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--map-bg);
+  cursor: grab;
+  touch-action: none;
+}
+
+.map-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.map-canvas,
+.map-canvas svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.map-canvas svg {
+  user-select: none;
+}
+
+.map-canvas svg path:not(.property-lot) {
+  pointer-events: none;
+}
+
+.property-lot {
+  cursor: pointer;
+  outline: none;
+  transition: fill 220ms ease, stroke 220ms ease, filter 220ms ease;
+}
+
+.property-lot.is-available:hover,
+.property-lot.is-available.is-active {
+  fill: var(--lot-active);
+  stroke: var(--lot-active);
+  filter: drop-shadow(0 8px 16px rgba(31, 31, 30, 0.18));
+}
+
+.property-lot.is-sold:hover,
+.property-lot.is-sold.is-active {
+  fill: #9f988f;
+  stroke: #9f988f;
+  filter: drop-shadow(0 8px 16px rgba(31, 31, 30, 0.14));
+}
+
+.property-panel {
+  position: absolute;
+  top: 50%;
+  left: clamp(24px, 6vw, 96px);
+  z-index: 3;
+  width: min(375px, calc(100vw - 48px));
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-32px, -50%) scale(0.98);
+  transition:
+    opacity 260ms ease,
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 20px 48px rgba(31, 31, 30, 0.18));
+}
+
+.property-panel.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(0, -50%) scale(1);
+}
+
+.property-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  color: #1f1f1e;
+  background: #fff;
+}
+
+.property-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 375 / 250;
+  overflow: hidden;
+  background: #d6d0c8;
+}
+
+.property-photo img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.panel-close {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: #ece8df;
+  color: #1f1f1e;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.property-body {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 24px;
+}
+
+.property-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.property-title-block h2 {
+  margin: 0;
+  font-family: "Arial Narrow", Impact, Arial, Helvetica, sans-serif;
+  font-size: clamp(44px, 14.9vw, 56px);
+  font-stretch: condensed;
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -1.68px;
+}
+
+.property-title-block p {
+  margin: 0;
+  font-size: clamp(21px, 6.4vw, 24px);
+  line-height: 1.2;
+  letter-spacing: 0.48px;
+}
+
+.property-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  margin-top: 12px;
+}
+
+.property-price,
+.property-price strong,
+.property-price span {
+  display: flex;
+  align-items: flex-start;
+  margin: 0;
+  color: #1f1f1e;
+  white-space: nowrap;
+}
+
+.property-price span {
+  margin-right: 4px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.property-price strong {
+  font-family: "Arial Narrow", Impact, Arial, Helvetica, sans-serif;
+  font-size: clamp(44px, 14.9vw, 56px);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -1.68px;
+}
+
+.listing-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 157px;
+  min-height: 40px;
+  max-height: 40px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0 24px;
+  color: #fff;
+  background: #1f1f1e;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.16px;
+  cursor: pointer;
+}
+
+.sold-label {
+  display: none;
+  margin: 0;
+  font-family: "Arial Narrow", Impact, Arial, Helvetica, sans-serif;
+  font-size: clamp(44px, 14.9vw, 56px);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -1.68px;
+  color: #1f1f1e;
+}
+
+.property-card.is-sold .property-price,
+.property-card.is-sold .listing-button {
+  display: none;
+}
+
+.property-card.is-sold .property-actions {
+  justify-content: flex-start;
+}
+
+.property-card.is-sold .sold-label {
+  display: block;
+}
+
+.property-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-end;
+}
+
+.property-facts span {
+  display: inline-flex;
+  gap: 8px;
+  align-items: flex-end;
+  padding-bottom: 3px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.16px;
+  white-space: nowrap;
+}
+
+.fact-icon {
+  width: 24px;
+  height: 24px;
+  display: block;
+  object-fit: contain;
+}
+
+@media (max-width: 760px) {
+  .property-panel {
+    top: auto;
+    bottom: 24px;
+    left: 24px;
+    transform: translate(-32px, 24px) scale(0.98);
+  }
+
+  .property-panel.is-visible {
+    transform: translate(0, 0) scale(1);
+  }
+}

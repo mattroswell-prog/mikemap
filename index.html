@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Subdivision Map Section</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <section class="subdivision-section" aria-label="Subdivision property map">
+      <div class="map-stage" id="mapStage">
+        <div class="map-canvas" id="mapCanvas" aria-label="Interactive property map"></div>
+      </div>
+
+      <aside class="property-panel" id="propertyPanel" aria-label="Property information">
+        <article class="property-card">
+          <div class="property-photo" aria-label="Artist impression of selected property">
+            <img src="assets/property-house.png" alt="">
+            <button class="panel-close" id="propertyClose" type="button" aria-label="Close property information">&times;</button>
+          </div>
+
+          <div class="property-body">
+            <div class="property-facts" aria-label="Property facts">
+              <span><img class="fact-icon" src="assets/property-icon-bed.svg" alt="">3</span>
+              <span><img class="fact-icon" src="assets/property-icon-bath.svg" alt="">2</span>
+              <span><img class="fact-icon" src="assets/property-icon-suite.svg" alt="">2</span>
+              <span><img class="fact-icon" src="assets/property-icon-lounge.svg" alt="">1</span>
+              <span><img class="fact-icon" src="assets/property-icon-car.svg" alt="">2</span>
+              <span><img class="fact-icon" src="assets/property-icon-floor.svg" alt="">150m²</span>
+              <span><img class="fact-icon" src="assets/property-icon-land.svg" alt="">362m²</span>
+            </div>
+
+            <div class="property-title-block">
+              <h2 id="propertyStreet">3 Comer Street</h2>
+              <p id="propertyLot">Lot 328, River Stone<br>Halswell, Christchurch</p>
+            </div>
+
+            <div class="property-actions" id="propertyActions">
+              <p class="property-price"><span>$</span><strong id="propertyPrice">849k</strong></p>
+              <button class="listing-button" type="button">View property</button>
+              <p class="sold-label">Sold</p>
+            </div>
+          </div>
+        </article>
+      </aside>
+    </section>
+
+    <script src="assets/subdivision-svg.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
